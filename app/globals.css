@@ -18,6 +18,31 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 .founder-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 
+/* Motion inspired by the reference: a slow spotlight sweep and layered reveals. */
+.hero{isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(58vw,760px);height:min(58vw,760px);left:36%;top:-42%;border-radius:50%;background:radial-gradient(circle,rgba(51,139,255,.14),rgba(71,92,235,.07) 28%,transparent 68%);filter:blur(18px);animation:hero-spotlight 13s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background:linear-gradient(112deg,transparent 28%,rgba(65,170,255,.035) 48%,transparent 69%);transform:translateX(-80%);animation:hero-wash 11s ease-in-out infinite}
+.command-card{animation:command-drift 7s ease-in-out infinite;transition:box-shadow .35s,border-color .35s}
+.floating-note{animation:note-drift 6s ease-in-out infinite}
+.note-bottom{animation-delay:-2.7s}
+.progress-track span{transform-origin:left;animation:progress-arrive 1.4s cubic-bezier(.2,.75,.25,1) both .35s}
+.scroll-reveal{transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1),filter .85s cubic-bezier(.2,.7,.2,1);filter:blur(5px)}
+.scroll-reveal.is-visible{filter:blur(0)}
+.services-grid .service-card:nth-child(3n + 2),.projects-grid .project-card:nth-child(3n + 2){transition-delay:.1s}
+.services-grid .service-card:nth-child(3n),.projects-grid .project-card:nth-child(3n){transition-delay:.2s}
+.project-card{perspective:900px}
+.project-card .project-art{transform-origin:center top;transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s;box-shadow:0 12px 30px rgba(22,42,78,.08)}
+.project-card:hover .project-art{transform:translateY(-5px) rotateX(1.3deg);box-shadow:0 24px 44px rgba(22,42,78,.15)}
+.section-heading h2 .gradient-ink{background-size:180% 100%;animation:ink-shift 8s ease-in-out infinite alternate}
+@keyframes hero-spotlight{from{transform:translate3d(-5%,0,0) scale(.88);opacity:.65}to{transform:translate3d(16%,13%,0) scale(1.12);opacity:1}}
+@keyframes hero-wash{0%,18%{transform:translateX(-80%);opacity:0}35%{opacity:1}65%,100%{transform:translateX(80%);opacity:0}}
+@keyframes command-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes note-drift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes progress-arrive{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
+@keyframes ink-shift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media(max-width:740px){.hero::before{width:110vw;height:110vw;left:0;top:5%}.command-card{animation-duration:9s}.project-card .project-art{transition-duration:.35s}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after,.command-card,.floating-note,.progress-track span,.section-heading h2 .gradient-ink{animation:none!important}.project-card .project-art{transition:none!important}}
+
 :root {
   --bg: #f5f8fd;
   --panel: #ffffff;
